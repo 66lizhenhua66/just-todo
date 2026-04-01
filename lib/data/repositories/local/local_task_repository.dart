@@ -143,5 +143,7 @@ class LocalTaskRepository implements TaskRepository {
     sortOrder: row.sortOrder,
     createdAt: DateTime.fromMillisecondsSinceEpoch(row.createdAt),
     updatedAt: DateTime.fromMillisecondsSinceEpoch(row.updatedAt),
+    ownerId: row.ownerId,
+    organizationId: row.organizationId,
   );
 }

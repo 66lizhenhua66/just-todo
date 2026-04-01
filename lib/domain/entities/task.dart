@@ -14,6 +14,8 @@ class Task {
   final int sortOrder;
   final DateTime createdAt;
   final DateTime updatedAt;
+  final String? ownerId;
+  final String? organizationId;
 
   const Task({
     required this.id,
@@ -29,6 +31,8 @@ class Task {
     required this.sortOrder,
     required this.createdAt,
     required this.updatedAt,
+    this.ownerId,
+    this.organizationId,
   });
 
   bool get isImportant => priority == 1;
@@ -44,6 +48,8 @@ class Task {
     DateTime? completedAt,
     int? sortOrder,
     DateTime? updatedAt,
+    String? ownerId,
+    String? organizationId,
   }) {
     return Task(
       id: id,
@@ -59,6 +65,8 @@ class Task {
       sortOrder: sortOrder ?? this.sortOrder,
       createdAt: createdAt,
       updatedAt: updatedAt ?? this.updatedAt,
+      ownerId: ownerId ?? this.ownerId,
+      organizationId: organizationId ?? this.organizationId,
     );
   }
 }

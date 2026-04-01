@@ -14,6 +14,8 @@ class TaskLists extends Table {
   TextColumn get backgroundImage => text().nullable()();
   IntColumn get sortOrder => integer().withDefault(const Constant(0))();
   BoolColumn get isHidden => boolean().withDefault(const Constant(false))();
+  TextColumn get ownerId => text().nullable()();
+  TextColumn get organizationId => text().nullable()();
   IntColumn get createdAt => integer()();
   IntColumn get updatedAt => integer()();
 
@@ -33,6 +35,8 @@ class Tasks extends Table {
   BoolColumn get isCompleted => boolean().withDefault(const Constant(false))();
   IntColumn get completedAt => integer().nullable()();
   IntColumn get sortOrder => integer().withDefault(const Constant(0))();
+  TextColumn get ownerId => text().nullable()();
+  TextColumn get organizationId => text().nullable()();
   IntColumn get createdAt => integer()();
   IntColumn get updatedAt => integer()();
 
@@ -54,6 +58,8 @@ class SubTasks extends Table {
 class Tags extends Table {
   TextColumn get id => text()();
   TextColumn get name => text().withLength(min: 1, max: 50).unique()();
+  TextColumn get ownerId => text().nullable()();
+  TextColumn get organizationId => text().nullable()();
   IntColumn get color => integer().nullable()();
 
   @override
@@ -77,7 +83,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase.forTesting(QueryExecutor executor) : super(executor);
 
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -89,6 +95,14 @@ class AppDatabase extends _$AppDatabase {
       if (from < 2) {
         await m.addColumn(taskLists, taskLists.isHidden);
         await _ensureSystemLists();
+      }
+      if (from < 3) {
+        await m.addColumn(taskLists, taskLists.ownerId);
+        await m.addColumn(taskLists, taskLists.organizationId);
+        await m.addColumn(tasks, tasks.ownerId);
+        await m.addColumn(tasks, tasks.organizationId);
+        await m.addColumn(tags, tags.ownerId);
+        await m.addColumn(tags, tags.organizationId);
       }
     },
   );

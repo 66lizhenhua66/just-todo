@@ -14,19 +14,19 @@ class LocalTagRepository implements TagRepository {
   @override
   Stream<List<Tag>> watchAll() =>
     _dao.watchAll().map((rows) => rows.map((r) =>
-      Tag(id: r.id, name: r.name, color: r.color)).toList());
+      Tag(id: r.id, name: r.name, color: r.color, ownerId: r.ownerId, organizationId: r.organizationId)).toList());
 
   @override
   Future<Tag> createTag({required String name, int? color}) async {
     final companion = db.TagsCompanion.insert(id: _uuid.v4(), name: name, color: Value(color));
     final row = await _dao.insert(companion);
-    return Tag(id: row.id, name: row.name, color: row.color);
+    return Tag(id: row.id, name: row.name, color: row.color, ownerId: row.ownerId, organizationId: row.organizationId);
   }
 
   @override
   Future<Tag> updateTag(Tag tag) async {
     await _dao.updateTag(db.TagsCompanion(
-      id: Value(tag.id), name: Value(tag.name), color: Value(tag.color)));
+      id: Value(tag.id), name: Value(tag.name), color: Value(tag.color), ownerId: Value(tag.ownerId), organizationId: Value(tag.organizationId)));
     return tag;
   }
 

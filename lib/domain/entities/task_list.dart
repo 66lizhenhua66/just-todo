@@ -7,6 +7,8 @@ class TaskList {
   final bool isHidden;
   final DateTime createdAt;
   final DateTime updatedAt;
+  final String? ownerId;
+  final String? organizationId;
 
   const TaskList({
     required this.id,
@@ -17,6 +19,8 @@ class TaskList {
     this.isHidden = false,
     required this.createdAt,
     required this.updatedAt,
+    this.ownerId,
+    this.organizationId,
   });
 
   TaskList copyWith({
@@ -26,6 +30,8 @@ class TaskList {
     int? sortOrder,
     bool? isHidden,
     DateTime? updatedAt,
+    String? ownerId,
+    String? organizationId,
   }) {
     return TaskList(
       id: id,
@@ -36,6 +42,8 @@ class TaskList {
       isHidden: isHidden ?? this.isHidden,
       createdAt: createdAt,
       updatedAt: updatedAt ?? this.updatedAt,
+      ownerId: ownerId ?? this.ownerId,
+      organizationId: organizationId ?? this.organizationId,
     );
   }
 }

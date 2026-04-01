@@ -65,5 +65,7 @@ class LocalTaskListRepository implements TaskListRepository {
     isHidden: row.isHidden,
     createdAt: DateTime.fromMillisecondsSinceEpoch(row.createdAt),
     updatedAt: DateTime.fromMillisecondsSinceEpoch(row.updatedAt),
+    ownerId: row.ownerId,
+    organizationId: row.organizationId,
   );
 }

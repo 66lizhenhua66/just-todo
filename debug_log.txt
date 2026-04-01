@@ -1,0 +1,3 @@
+=== Just Todo started ===
+2026-04-01 11:14:26.332733: NotificationService init OK
+2026-04-01 11:14:26.338735: runApp called

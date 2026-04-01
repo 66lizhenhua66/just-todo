@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:just_todo/features/important/important_page.dart';
 import 'package:just_todo/features/tasks/task_list_page.dart';
 import 'package:just_todo/features/tasks/task_detail_page.dart';
 import 'package:just_todo/features/schedule/schedule_page.dart';
@@ -32,6 +33,10 @@ final appRouter = GoRouter(
         GoRoute(
           path: '/today',
           builder: (_, __) => const SchedulePage(),
+        ),
+        GoRoute(
+          path: '/important',
+          builder: (_, __) => const ImportantPage(),
         ),
         GoRoute(
           path: '/list/:id',
