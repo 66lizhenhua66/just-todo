@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:just_todo/core/theme/app_theme.dart';
 import 'package:just_todo/core/theme/theme_provider.dart';
 import 'package:just_todo/core/router/app_router.dart';
@@ -24,6 +25,8 @@ class JustTodoApp extends ConsumerWidget {
       darkTheme: AppTheme.dark(seedColor: color),
       themeMode: themeMode,
       routerConfig: appRouter,
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
     );
   }
 }
