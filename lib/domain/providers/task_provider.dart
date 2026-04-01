@@ -1,0 +1,25 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:just_todo/data/repositories/local/local_task_repository.dart';
+import 'package:just_todo/data/repositories/task_repository.dart';
+import 'package:just_todo/domain/entities/task.dart';
+import 'database_provider.dart';
+
+final taskRepositoryProvider = Provider<TaskRepository>((ref) {
+  final db = ref.watch(databaseProvider);
+  return LocalTaskRepository(db);
+});
+
+final tasksByListProvider = StreamProvider.family<List<Task>, String>((ref, listId) {
+  final repo = ref.watch(taskRepositoryProvider);
+  return repo.watchTasksByList(listId);
+});
+
+final tasksByDateProvider = StreamProvider.family<List<Task>, DateTime>((ref, date) {
+  final repo = ref.watch(taskRepositoryProvider);
+  return repo.watchTasksByDate(date);
+});
+
+final searchTasksProvider = FutureProvider.family<List<Task>, String>((ref, query) {
+  final repo = ref.watch(taskRepositoryProvider);
+  return repo.searchTasks(query);
+});
