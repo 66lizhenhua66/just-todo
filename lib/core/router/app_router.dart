@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:just_todo/features/important/important_page.dart';
 import 'package:just_todo/features/tasks/task_list_page.dart';
 import 'package:just_todo/features/tasks/task_detail_page.dart';
+import 'package:just_todo/features/tasks/task_detail_panel.dart';
 import 'package:just_todo/features/schedule/schedule_page.dart';
 import 'package:just_todo/features/search/search_page.dart';
 import 'package:just_todo/features/completed/completed_page.dart';
@@ -27,6 +28,7 @@ final appRouter = GoRouter(
             onListSelected: (id) => context.go('/list/$id'),
           ),
           body: child,
+          detailPanel: const TaskDetailPanel(),
         );
       },
       routes: [
