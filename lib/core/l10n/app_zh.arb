@@ -42,7 +42,14 @@
   "name": "名称",
   "listName": "清单名称",
   "add": "添加",
-  "@formatDate": "Format a date as year/month/day",
+  "@formatDate": {
+    "description": "Format a date as year/month/day",
+    "placeholders": {
+      "year": { "type": "int" },
+      "month": { "type": "int" },
+      "day": { "type": "int" }
+    }
+  },
   "formatDate": "{year}年{month}月{day}日",
   "formatDateCN": "{year}年{month}月{day}日",
   "taskNotFound": "任务不存在"

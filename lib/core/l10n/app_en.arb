@@ -42,7 +42,14 @@
   "name": "Name",
   "listName": "List name",
   "add": "Add",
-  "@formatDate": "Format a date as year/month/day",
+  "@formatDate": {
+    "description": "Format a date as year/month/day",
+    "placeholders": {
+      "year": { "type": "int" },
+      "month": { "type": "int" },
+      "day": { "type": "int" }
+    }
+  },
   "formatDate": "{year}/{month}/{day}",
   "formatDateCN": "{year}年{month}月{day}日",
   "taskNotFound": "Task not found"
