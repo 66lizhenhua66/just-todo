@@ -4,6 +4,7 @@ class TaskList {
   final int? themeColor;
   final String? backgroundImage;
   final int sortOrder;
+  final bool isHidden;
   final DateTime createdAt;
   final DateTime updatedAt;
 
@@ -13,6 +14,7 @@ class TaskList {
     this.themeColor,
     this.backgroundImage,
     required this.sortOrder,
+    this.isHidden = false,
     required this.createdAt,
     required this.updatedAt,
   });
@@ -22,6 +24,7 @@ class TaskList {
     int? themeColor,
     String? backgroundImage,
     int? sortOrder,
+    bool? isHidden,
     DateTime? updatedAt,
   }) {
     return TaskList(
@@ -30,6 +33,7 @@ class TaskList {
       themeColor: themeColor ?? this.themeColor,
       backgroundImage: backgroundImage ?? this.backgroundImage,
       sortOrder: sortOrder ?? this.sortOrder,
+      isHidden: isHidden ?? this.isHidden,
       createdAt: createdAt,
       updatedAt: updatedAt ?? this.updatedAt,
     );

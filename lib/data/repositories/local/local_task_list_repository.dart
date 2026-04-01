@@ -62,6 +62,7 @@ class LocalTaskListRepository implements TaskListRepository {
     themeColor: row.themeColor,
     backgroundImage: row.backgroundImage,
     sortOrder: row.sortOrder,
+    isHidden: row.isHidden,
     createdAt: DateTime.fromMillisecondsSinceEpoch(row.createdAt),
     updatedAt: DateTime.fromMillisecondsSinceEpoch(row.updatedAt),
   );

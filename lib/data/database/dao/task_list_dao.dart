@@ -8,10 +8,12 @@ class TaskListDao extends DatabaseAccessor<AppDatabase> with _$TaskListDaoMixin 
   TaskListDao(super.db);
 
   Future<List<TaskList>> getAllLists() => (select(taskLists)
+    ..where((t) => t.isHidden.equals(false))
     ..orderBy([(t) => OrderingTerm.asc(t.sortOrder)]))
     .get();
 
   Stream<List<TaskList>> watchAllLists() => (select(taskLists)
+    ..where((t) => t.isHidden.equals(false))
     ..orderBy([(t) => OrderingTerm.asc(t.sortOrder)]))
     .watch();
 

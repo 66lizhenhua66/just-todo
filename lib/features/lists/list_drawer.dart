@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:just_todo/domain/entities/task_list.dart';
 import 'package:just_todo/domain/providers/task_list_provider.dart';
 import 'list_drawer_item.dart';
@@ -18,6 +19,7 @@ class ListDrawer extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final listsAsync = ref.watch(taskListsProvider);
+    final currentPath = GoRouterState.of(context).uri.path;
 
     return listsAsync.when(
       loading: () => const Center(child: CircularProgressIndicator()),
@@ -32,18 +34,20 @@ class ListDrawer extends ConsumerWidget {
           ListTile(
             leading: const Icon(Icons.wb_sunny_outlined),
             title: const Text('我的一天'),
-            selected: selectedListId == null,
-            onTap: () {},
+            selected: currentPath == '/today',
+            onTap: () => context.go('/today'),
           ),
           ListTile(
             leading: const Icon(Icons.star_outline),
             title: const Text('重要'),
-            onTap: () {},
+            selected: currentPath == '/important',
+            onTap: () => context.go('/important'),
           ),
           ListTile(
             leading: const Icon(Icons.check_circle_outline),
             title: const Text('已完成'),
-            onTap: () {},
+            selected: currentPath == '/completed',
+            onTap: () => context.go('/completed'),
           ),
           const Divider(),
           Padding(
@@ -83,7 +87,8 @@ class ListDrawer extends ConsumerWidget {
           ListTile(
             leading: const Icon(Icons.settings_outlined),
             title: const Text('设置'),
-            onTap: () {},
+            selected: currentPath == '/settings',
+            onTap: () => context.go('/settings'),
           ),
         ],
       ),
