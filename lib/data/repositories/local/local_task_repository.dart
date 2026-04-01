@@ -112,7 +112,7 @@ class LocalTaskRepository implements TaskRepository {
       id: Value(subTask.id), taskId: Value(subTask.taskId),
       title: Value(subTask.title), isCompleted: Value(subTask.isCompleted),
       sortOrder: Value(subTask.sortOrder));
-    await _subTaskDao.update(companion);
+    await _subTaskDao.updateSubTask(companion);
   }
 
   @override

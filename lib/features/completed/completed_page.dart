@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:just_todo/domain/providers/task_provider.dart';
+
 
 class CompletedPage extends ConsumerWidget {
   const CompletedPage({super.key});

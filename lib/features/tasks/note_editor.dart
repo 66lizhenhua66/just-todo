@@ -31,11 +31,16 @@ class _NoteEditorState extends State<NoteEditor> {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        quill.QuillToolbar.simple(controller: _controller),
+        quill.QuillToolbar.simple(
+          configurations: quill.QuillSimpleToolbarConfigurations(
+            controller: _controller,
+          ),
+        ),
         const SizedBox(height: 8),
         quill.QuillEditor.basic(
-          controller: _controller,
-          readOnly: false,
+          configurations: quill.QuillEditorConfigurations(
+            controller: _controller,
+          ),
         ),
       ],
     );

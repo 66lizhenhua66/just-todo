@@ -25,7 +25,7 @@ class LocalTagRepository implements TagRepository {
 
   @override
   Future<Tag> updateTag(Tag tag) async {
-    await _dao.update(db.TagsCompanion(
+    await _dao.updateTag(db.TagsCompanion(
       id: Value(tag.id), name: Value(tag.name), color: Value(tag.color)));
     return tag;
   }

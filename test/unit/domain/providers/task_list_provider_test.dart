@@ -8,13 +8,23 @@ class FakeTaskListRepository implements TaskListRepository {
   final List<TaskList> _lists = [];
 
   @override
+  Future<List<TaskList>> getAllLists() async => _lists;
+
+  @override
   Stream<List<TaskList>> watchAllLists() async* {
     yield _lists;
   }
 
   @override
   Future<TaskList> createList(String name, {int? themeColor, String? backgroundImage}) async {
-    final list = TaskList(id: '1', name: name, themeColor: themeColor);
+    final list = TaskList(
+      id: '1',
+      name: name,
+      themeColor: themeColor,
+      sortOrder: 0,
+      createdAt: DateTime.now(),
+      updatedAt: DateTime.now(),
+    );
     _lists.add(list);
     return list;
   }
@@ -26,12 +36,6 @@ class FakeTaskListRepository implements TaskListRepository {
   Future<void> deleteList(String id) async {
     _lists.removeWhere((l) => l.id == id);
   }
-
-  @override
-  Future<TaskList?> getListById(String id) async => null;
-
-  @override
-  Future<void> reorderLists(int oldIndex, int newIndex) async {}
 }
 
 void main() {

@@ -14,7 +14,7 @@ class SubTaskDao extends DatabaseAccessor<AppDatabase> with _$SubTaskDaoMixin {
   Future<SubTask> insert(SubTasksCompanion subTask) =>
       into(subTasks).insertReturning(subTask);
 
-  Future<bool> update(SubTasksCompanion subTask) =>
+  Future<bool> updateSubTask(SubTasksCompanion subTask) =>
       update(subTasks).replace(subTask);
 
   Future<int> deleteSubTask(String id) =>

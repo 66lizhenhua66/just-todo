@@ -1,13 +1,14 @@
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:timezone/data/latest_all.dart' as tz;
+import 'package:timezone/timezone.dart' as tz;
 
 class NotificationService {
   static final _plugin = FlutterLocalNotificationsPlugin();
 
   static Future<void> init() async {
+    tz.initializeTimeZones();
     const android = AndroidInitializationSettings('@mipmap/ic_launcher');
-    const windows = WindowsInitializationSettings(
-        appName: 'Just Todo', appUserModelId: 'com.justtodo.app');
-    const settings = InitializationSettings(android: android, windows: windows);
+    const settings = InitializationSettings(android: android);
     await _plugin.initialize(settings);
   }
 
@@ -17,19 +18,19 @@ class NotificationService {
     required String body,
     required DateTime scheduledTime,
   }) async {
-    await _plugin.schedule(
+    final androidDetails = AndroidNotificationDetails(
+      'just_todo_reminders',
+      '提醒',
+      importance: Importance.high,
+    );
+    final details = NotificationDetails(android: androidDetails);
+    await _plugin.zonedSchedule(
       id,
       title,
       body,
-      scheduledTime,
-      const NotificationDetails(
-        android: AndroidNotificationDetails(
-          'just_todo_reminders',
-          '提醒',
-          importance: Importance.high,
-        ),
-      ),
-      androidScheduleMode: AndroidScheduleModeExactAllowWhileIdle,
+      tz.TZDateTime.from(scheduledTime, tz.local),
+      details,
+      androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
     );
   }
 

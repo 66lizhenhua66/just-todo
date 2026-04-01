@@ -11,7 +11,7 @@ class TagDao extends DatabaseAccessor<AppDatabase> with _$TagDaoMixin {
 
   Future<Tag> insert(TagsCompanion tag) => into(tags).insertReturning(tag);
 
-  Future<bool> update(TagsCompanion tag) => update(tags).replace(tag);
+  Future<bool> updateTag(TagsCompanion tag) => update(tags).replace(tag);
 
   Future<int> deleteTag(String id) =>
       (delete(tags)..where((t) => t.id.equals(id))).go();

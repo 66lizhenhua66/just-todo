@@ -19,8 +19,15 @@ class ListEditDialog extends ConsumerStatefulWidget {
 }
 
 class _ListEditDialogState extends ConsumerState<ListEditDialog> {
-  late final _controller = TextEditingController(text: widget.initialName);
-  int? _selectedColor = widget.initialColor;
+  late final TextEditingController _controller;
+  int? _selectedColor;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = TextEditingController(text: widget.initialName);
+    _selectedColor = widget.initialColor;
+  }
 
   @override
   void dispose() {
