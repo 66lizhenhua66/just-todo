@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_quill/flutter_quill.dart' as quill;
 
 class NoteEditor extends StatefulWidget {
   final String? initialNote;
@@ -12,13 +11,12 @@ class NoteEditor extends StatefulWidget {
 }
 
 class _NoteEditorState extends State<NoteEditor> {
-  late final quill.QuillController _controller;
+  late final TextEditingController _controller;
 
   @override
   void initState() {
     super.initState();
-    _controller = quill.QuillController.basic();
-    // 后续从 widget.initialNote 加载
+    _controller = TextEditingController(text: widget.initialNote ?? '');
   }
 
   @override
@@ -29,20 +27,14 @@ class _NoteEditorState extends State<NoteEditor> {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
-        quill.QuillToolbar.simple(
-          configurations: quill.QuillSimpleToolbarConfigurations(
-            controller: _controller,
-          ),
-        ),
-        const SizedBox(height: 8),
-        quill.QuillEditor.basic(
-          configurations: quill.QuillEditorConfigurations(
-            controller: _controller,
-          ),
-        ),
-      ],
+    return TextField(
+      controller: _controller,
+      maxLines: null,
+      decoration: const InputDecoration(
+        hintText: '添加备注...',
+        border: InputBorder.none,
+      ),
+      onChanged: widget.onChanged,
     );
   }
 }
