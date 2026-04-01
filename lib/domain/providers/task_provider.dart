@@ -23,3 +23,8 @@ final searchTasksProvider = FutureProvider.family<List<Task>, String>((ref, quer
   final repo = ref.watch(taskRepositoryProvider);
   return repo.searchTasks(query);
 });
+
+final taskByIdProvider = StreamProvider.family<Task?, String>((ref, taskId) {
+  final repo = ref.watch(taskRepositoryProvider);
+  return repo.watchTaskById(taskId);
+});

@@ -17,12 +17,15 @@
   "addDueDate": "添加截止日期",
   "reminder": "提醒",
   "addReminder": "添加提醒",
+  "reminderSet": "已设置提醒",
   "repeat": "重复",
+  "repeatSet": "已设置重复",
   "note": "备注",
   "addSubTask": "添加子任务",
   "subTasks": "子任务",
   "search": "搜索",
   "searchTasks": "搜索任务...",
+  "searchHint": "输入关键词搜索任务",
   "noResults": "没有找到匹配的任务",
   "noTasks": "暂无任务",
   "noTasksToday": "今天没有待办事项",
@@ -37,5 +40,10 @@
   "delete": "删除",
   "edit": "编辑",
   "name": "名称",
-  "listName": "清单名称"
+  "listName": "清单名称",
+  "add": "添加",
+  "@formatDate": "Format a date as year/month/day",
+  "formatDate": "{year}年{month}月{day}日",
+  "formatDateCN": "{year}年{month}月{day}日",
+  "taskNotFound": "任务不存在"
 }

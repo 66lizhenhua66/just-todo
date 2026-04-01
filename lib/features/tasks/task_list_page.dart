@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:just_todo/domain/providers/task_provider.dart';
 import 'package:just_todo/domain/providers/task_list_provider.dart';
+import 'package:just_todo/shared/widgets/empty_state.dart';
 import 'task_list_item.dart';
 
 class TaskListPage extends ConsumerWidget {
@@ -12,6 +14,7 @@ class TaskListPage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context)!;
     final listAsync = ref.watch(taskListsProvider);
     final tasksAsync = ref.watch(tasksByListProvider(listId));
 
@@ -32,14 +35,7 @@ class TaskListPage extends ConsumerWidget {
           final completed = tasks.where((t) => t.isCompleted).toList();
 
           if (active.isEmpty && completed.isEmpty) {
-            return const Center(child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Icon(Icons.check_circle_outline, size: 64, color: Colors.grey),
-                SizedBox(height: 16),
-                Text('暂无任务', style: TextStyle(color: Colors.grey)),
-              ],
-            ));
+            return EmptyState(icon: Icons.check_circle_outline, text: l.noTasks);
           }
 
           return ListView(
@@ -54,7 +50,7 @@ class TaskListPage extends ConsumerWidget {
                 const Divider(),
                 Padding(
                   padding: const EdgeInsets.all(16),
-                  child: Text('已完成 (${completed.length})',
+                  child: Text('${l.completed} (${completed.length})',
                     style: Theme.of(context).textTheme.titleSmall),
                 ),
                 ...completed.map((task) => TaskListItem(
@@ -71,22 +67,23 @@ class TaskListPage extends ConsumerWidget {
   }
 
   void _showAddTask(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context)!;
     final controller = TextEditingController();
     showDialog(
       context: context,
       builder: (_) => AlertDialog(
-        title: const Text('添加任务'),
+        title: Text(l.addTask),
         content: TextField(
           controller: controller,
           autofocus: true,
-          decoration: const InputDecoration(hintText: '任务名称'),
+          decoration: InputDecoration(hintText: l.taskName),
           onSubmitted: (_) => _addTask(ref, controller),
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(context), child: const Text('取消')),
+          TextButton(onPressed: () => Navigator.pop(context), child: Text(l.cancel)),
           FilledButton(
             onPressed: () { _addTask(ref, controller); Navigator.pop(context); },
-            child: const Text('添加'),
+            child: Text(l.add),
           ),
         ],
       ),

@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:just_todo/domain/entities/sub_task.dart';
 import 'package:just_todo/domain/providers/task_provider.dart';
+import 'sub_task_item.dart';
 
 class SubTaskList extends ConsumerStatefulWidget {
   final String taskId;
@@ -22,6 +24,7 @@ class _SubTaskListState extends ConsumerState<SubTaskList> {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
     final subTasksAsync = ref.watch(
       StreamProvider<List<SubTask>>((ref) =>
         ref.read(taskRepositoryProvider).watchSubTasks(widget.taskId)));
@@ -29,26 +32,25 @@ class _SubTaskListState extends ConsumerState<SubTaskList> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('子任务', style: Theme.of(context).textTheme.titleSmall),
+        Text(l.subTasks, style: Theme.of(context).textTheme.titleSmall),
         const SizedBox(height: 8),
         subTasksAsync.when(
           loading: () => const SizedBox.shrink(),
           error: (_, __) => const SizedBox.shrink(),
           data: (subTasks) => Column(
-            children: subTasks.map((st) => CheckboxListTile(
-              value: st.isCompleted,
-              title: Text(st.title),
-              controlAffinity: ListTileControlAffinity.leading,
-              onChanged: (_) => ref.read(taskRepositoryProvider).updateSubTask(
-                st.copyWith(isCompleted: !st.isCompleted)),
+            children: subTasks.map((st) => SubTaskItem(
+              title: st.title,
+              isCompleted: st.isCompleted,
+              onChanged: (v) => ref.read(taskRepositoryProvider).updateSubTask(
+                st.copyWith(isCompleted: v)),
             )).toList(),
           ),
         ),
         TextField(
           controller: _controller,
-          decoration: const InputDecoration(
-            hintText: '添加子任务',
-            prefixIcon: Icon(Icons.add),
+          decoration: InputDecoration(
+            hintText: l.addSubTask,
+            prefixIcon: const Icon(Icons.add),
           ),
           onSubmitted: (value) {
             if (value.trim().isEmpty) return;

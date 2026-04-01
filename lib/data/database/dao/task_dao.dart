@@ -27,6 +27,12 @@ class TaskDao extends DatabaseAccessor<AppDatabase> with _$TaskDaoMixin {
   Future<List<Task>> searchTasks(String query) =>
     (select(tasks)..where((t) => t.title.like('%$query%'))).get();
 
+  Future<Task?> getTaskById(String id) =>
+    (select(tasks)..where((t) => t.id.equals(id))).getSingleOrNull();
+
+  Stream<Task?> watchTaskById(String id) =>
+    (select(tasks)..where((t) => t.id.equals(id))).watchSingleOrNull();
+
   Future<Task> insertTask(TasksCompanion task) =>
       into(tasks).insertReturning(task);
 

@@ -17,12 +17,15 @@
   "addDueDate": "Add due date",
   "reminder": "Reminder",
   "addReminder": "Add reminder",
+  "reminderSet": "Reminder set",
   "repeat": "Repeat",
+  "repeatSet": "Repeat set",
   "note": "Notes",
   "addSubTask": "Add sub-task",
   "subTasks": "Sub-tasks",
   "search": "Search",
   "searchTasks": "Search tasks...",
+  "searchHint": "Enter keywords to search tasks",
   "noResults": "No matching tasks found",
   "noTasks": "No tasks yet",
   "noTasksToday": "No tasks for today",
@@ -37,5 +40,10 @@
   "delete": "Delete",
   "edit": "Edit",
   "name": "Name",
-  "listName": "List name"
+  "listName": "List name",
+  "add": "Add",
+  "@formatDate": "Format a date as year/month/day",
+  "formatDate": "{year}/{month}/{day}",
+  "formatDateCN": "{year}年{month}月{day}日",
+  "taskNotFound": "Task not found"
 }

@@ -6,6 +6,8 @@ abstract class TaskRepository {
   Stream<List<Task>> watchTasksByList(String listId, {bool? completed});
   Stream<List<Task>> watchTasksByDate(DateTime date);
   Future<List<Task>> searchTasks(String query);
+  Future<Task?> getTaskById(String id);
+  Stream<Task?> watchTaskById(String id);
   Future<Task> createTask({required String listId, required String title});
   Future<Task> updateTask(Task task);
   Future<void> deleteTask(String id);

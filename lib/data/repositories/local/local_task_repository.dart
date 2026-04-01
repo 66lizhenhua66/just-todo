@@ -37,6 +37,16 @@ class LocalTaskRepository implements TaskRepository {
   }
 
   @override
+  Future<Task?> getTaskById(String id) async {
+    final row = await _taskDao.getTaskById(id);
+    return row != null ? _taskToEntity(row) : null;
+  }
+
+  @override
+  Stream<Task?> watchTaskById(String id) =>
+    _taskDao.watchTaskById(id).map((row) => row != null ? _taskToEntity(row) : null);
+
+  @override
   Future<Task> createTask({required String listId, required String title}) async {
     final now = DateTime.now();
     final companion = db.TasksCompanion.insert(
