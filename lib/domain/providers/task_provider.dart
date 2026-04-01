@@ -14,9 +14,24 @@ final tasksByListProvider = StreamProvider.family<List<Task>, String>((ref, list
   return repo.watchTasksByList(listId);
 });
 
+final allTasksProvider = StreamProvider<List<Task>>((ref) {
+  final repo = ref.watch(taskRepositoryProvider);
+  return repo.watchAllTasks();
+});
+
 final tasksByDateProvider = StreamProvider.family<List<Task>, DateTime>((ref, date) {
   final repo = ref.watch(taskRepositoryProvider);
   return repo.watchTasksByDate(date);
+});
+
+final importantTasksProvider = StreamProvider<List<Task>>((ref) {
+  final repo = ref.watch(taskRepositoryProvider);
+  return repo.watchImportantTasks();
+});
+
+final completedTasksProvider = StreamProvider<List<Task>>((ref) {
+  final repo = ref.watch(taskRepositoryProvider);
+  return repo.watchCompletedTasks();
 });
 
 final searchTasksProvider = FutureProvider.family<List<Task>, String>((ref, query) {

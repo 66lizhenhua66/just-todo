@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:just_todo/core/constants/system_lists.dart';
+import 'package:just_todo/domain/providers/task_list_provider.dart';
 import 'package:just_todo/domain/providers/task_provider.dart';
-import 'package:just_todo/domain/entities/task.dart';
 import 'package:just_todo/features/tasks/task_list_item.dart';
 import 'package:just_todo/shared/widgets/empty_state.dart';
 
@@ -17,6 +16,7 @@ class _ImportantPageState extends ConsumerState<ImportantPage> {
   final _addController = TextEditingController();
   final _focusNode = FocusNode();
   bool _showAddField = false;
+  String? _selectedListId;
 
   @override
   void dispose() {
@@ -25,28 +25,32 @@ class _ImportantPageState extends ConsumerState<ImportantPage> {
     super.dispose();
   }
 
+  String? _pickDefaultList(List<dynamic> lists) {
+    if (lists.isEmpty) return null;
+    if (lists.length == 1) return lists.first.id;
+    return _selectedListId ?? lists.first.id;
+  }
+
   @override
   Widget build(BuildContext context) {
+    final tasksAsync = ref.watch(importantTasksProvider);
+    final listsAsync = ref.watch(taskListsProvider);
+    final lists = listsAsync.valueOrNull ?? [];
+
     return Scaffold(
       appBar: AppBar(title: const Text('重要')),
       body: Column(
         children: [
           Expanded(
-            child: FutureBuilder<List<Task>>(
-              future: _loadImportantTasks(),
-              builder: (context, snapshot) {
-                if (snapshot.connectionState == ConnectionState.waiting) {
-                  return const Center(child: CircularProgressIndicator());
-                }
-                if (snapshot.hasError) {
-                  return Center(child: Text('Error: ${snapshot.error}'));
-                }
-                final tasks = snapshot.data ?? [];
+            child: tasksAsync.when(
+              loading: () => const Center(child: CircularProgressIndicator()),
+              error: (e, _) => Center(child: Text('Error: $e')),
+              data: (tasks) {
                 if (tasks.isEmpty && !_showAddField) {
                   return ListView(
                     padding: const EdgeInsets.only(bottom: 60),
-                    children: const [
-                      SizedBox(height: 80),
+                    children: [
+                      const SizedBox(height: 80),
                       EmptyState(icon: Icons.star_outline, text: '没有标记为重要的任务'),
                     ],
                   );
@@ -63,19 +67,17 @@ class _ImportantPageState extends ConsumerState<ImportantPage> {
               },
             ),
           ),
-          _buildAddBar(),
+          _buildAddBar(lists),
         ],
       ),
     );
   }
 
-  Future<List<Task>> _loadImportantTasks() async {
-    final repo = ref.read(taskRepositoryProvider);
-    final allTasks = await repo.searchTasks('');
-    return allTasks.where((t) => t.isImportant && !t.isCompleted).toList();
-  }
+  Widget _buildAddBar(List<dynamic> lists) {
+    if (lists.isEmpty) {
+      return const SizedBox.shrink();
+    }
 
-  Widget _buildAddBar() {
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 8),
       decoration: BoxDecoration(
@@ -92,29 +94,55 @@ class _ImportantPageState extends ConsumerState<ImportantPage> {
       child: _showAddField
           ? Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-              child: Row(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
                 children: [
-                  const Icon(Icons.add, color: Colors.blue),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: TextField(
-                      controller: _addController,
-                      focusNode: _focusNode,
-                      autofocus: true,
-                      decoration: const InputDecoration(
-                        hintText: '任务名称',
-                        border: InputBorder.none,
+                  Row(
+                    children: [
+                      const Icon(Icons.add, color: Colors.blue),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: TextField(
+                          controller: _addController,
+                          focusNode: _focusNode,
+                          autofocus: true,
+                          decoration: const InputDecoration(
+                            hintText: '任务名称',
+                            border: InputBorder.none,
+                          ),
+                          onSubmitted: (_) => _submitTask(lists),
+                        ),
                       ),
-                      onSubmitted: (_) => _submitTask(),
+                      IconButton(
+                        icon: const Icon(Icons.close, size: 20),
+                        onPressed: () {
+                          _addController.clear();
+                          setState(() => _showAddField = false);
+                        },
+                      ),
+                    ],
+                  ),
+                  if (lists.length > 1)
+                    Container(
+                      padding: const EdgeInsets.only(left: 44, bottom: 8),
+                      child: Row(
+                        children: [
+                          Icon(Icons.folder_outlined, size: 16, color: Theme.of(context).textTheme.bodySmall?.color),
+                          const SizedBox(width: 4),
+                          DropdownButton<String>(
+                            value: _pickDefaultList(lists),
+                            underline: const SizedBox.shrink(),
+                            isDense: true,
+                            style: Theme.of(context).textTheme.bodySmall,
+                            items: lists.map<DropdownMenuItem<String>>((list) => DropdownMenuItem<String>(
+                              value: list.id as String,
+                              child: Text(list.name as String, overflow: TextOverflow.ellipsis),
+                            )).toList(),
+                            onChanged: (value) => setState(() => _selectedListId = value),
+                          ),
+                        ],
+                      ),
                     ),
-                  ),
-                  IconButton(
-                    icon: const Icon(Icons.close, size: 20),
-                    onPressed: () {
-                      _addController.clear();
-                      setState(() => _showAddField = false);
-                    },
-                  ),
                 ],
               ),
             )
@@ -130,11 +158,13 @@ class _ImportantPageState extends ConsumerState<ImportantPage> {
     );
   }
 
-  void _submitTask() {
+  void _submitTask(List<dynamic> lists) {
     final text = _addController.text.trim();
     if (text.isEmpty) return;
+    final listId = _pickDefaultList(lists);
+    if (listId == null) return;
     ref.read(taskRepositoryProvider).createTask(
-      listId: SystemLists.importantId, title: text);
+      listId: listId, title: text, priority: 1);
     _addController.clear();
     _focusNode.requestFocus();
   }

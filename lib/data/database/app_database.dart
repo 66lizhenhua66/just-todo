@@ -3,7 +3,6 @@ import 'package:drift/native.dart';
 import 'dart:io';
 import 'package:path_provider/path_provider.dart';
 import 'package:path/path.dart' as p;
-import 'package:just_todo/core/constants/system_lists.dart';
 
 part 'app_database.g.dart';
 
@@ -76,25 +75,21 @@ class TaskTags extends Table {
 
 @DriftDatabase(tables: [TaskLists, Tasks, SubTasks, Tags, TaskTags])
 class AppDatabase extends _$AppDatabase {
-  AppDatabase() : super(_openConnection()) {
-    // Ensure system lists exist after DB is opened
-  }
+  AppDatabase() : super(_openConnection());
 
   AppDatabase.forTesting(QueryExecutor executor) : super(executor);
 
   @override
-  int get schemaVersion => 3;
+  int get schemaVersion => 4;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
     onCreate: (Migrator m) async {
       await m.createAll();
-      await _ensureSystemLists();
     },
     onUpgrade: (Migrator m, int from, int to) async {
       if (from < 2) {
         await m.addColumn(taskLists, taskLists.isHidden);
-        await _ensureSystemLists();
       }
       if (from < 3) {
         await m.addColumn(taskLists, taskLists.ownerId);
@@ -104,28 +99,13 @@ class AppDatabase extends _$AppDatabase {
         await m.addColumn(tags, tags.ownerId);
         await m.addColumn(tags, tags.organizationId);
       }
+      if (from < 4) {
+        // Clean up system lists and their tasks
+        await (delete(tasks)..where((t) => t.listId.equals('__my_day__') | t.listId.equals('__important__'))).go();
+        await (delete(taskLists)..where((t) => t.id.equals('__my_day__') | t.id.equals('__important__'))).go();
+      }
     },
   );
-
-  Future<void> _ensureSystemLists() async {
-    final now = DateTime.now().millisecondsSinceEpoch;
-    for (final entry in [
-      (SystemLists.myDayId, '我的一天'),
-      (SystemLists.importantId, '重要'),
-    ]) {
-      final exists = await (select(taskLists)..where((t) => t.id.equals(entry.$1))).getSingleOrNull();
-      if (exists == null) {
-        await into(taskLists).insert(TaskListsCompanion.insert(
-          id: entry.$1,
-          name: entry.$2,
-          isHidden: const Value(true),
-          sortOrder: const Value(-1),
-          createdAt: now,
-          updatedAt: now,
-        ));
-      }
-    }
-  }
 }
 
 LazyDatabase _openConnection() {

@@ -26,8 +26,23 @@ class LocalTaskRepository implements TaskRepository {
       (rows) => rows.map(_taskToEntity).toList());
 
   @override
+  Stream<List<Task>> watchAllTasks() =>
+    _taskDao.watchAllTasks().map(
+      (rows) => rows.map(_taskToEntity).toList());
+
+  @override
   Stream<List<Task>> watchTasksByDate(DateTime date) =>
     _taskDao.watchTasksByDate(date).map(
+      (rows) => rows.map(_taskToEntity).toList());
+
+  @override
+  Stream<List<Task>> watchImportantTasks() =>
+    _taskDao.watchImportantTasks().map(
+      (rows) => rows.map(_taskToEntity).toList());
+
+  @override
+  Stream<List<Task>> watchCompletedTasks() =>
+    _taskDao.watchCompletedTasks().map(
       (rows) => rows.map(_taskToEntity).toList());
 
   @override
@@ -47,7 +62,12 @@ class LocalTaskRepository implements TaskRepository {
     _taskDao.watchTaskById(id).map((row) => row != null ? _taskToEntity(row) : null);
 
   @override
-  Future<Task> createTask({required String listId, required String title}) async {
+  Future<Task> createTask({
+    required String listId,
+    required String title,
+    DateTime? dueDate,
+    int priority = 0,
+  }) async {
     final now = DateTime.now();
     final companion = db.TasksCompanion.insert(
       id: _uuid.v4(),
@@ -55,6 +75,8 @@ class LocalTaskRepository implements TaskRepository {
       title: title,
       createdAt: now.millisecondsSinceEpoch,
       updatedAt: now.millisecondsSinceEpoch,
+      dueDate: Value(dueDate?.millisecondsSinceEpoch),
+      priority: Value(priority),
     );
     final row = await _taskDao.insertTask(companion);
     return _taskToEntity(row);

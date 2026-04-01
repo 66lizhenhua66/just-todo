@@ -15,12 +15,30 @@ class TaskDao extends DatabaseAccessor<AppDatabase> with _$TaskDaoMixin {
     return (query..orderBy([(t) => OrderingTerm.asc(t.sortOrder)])).watch();
   }
 
+  Stream<List<Task>> watchAllTasks() {
+    return (select(tasks)..orderBy([(t) => OrderingTerm.asc(t.sortOrder)])).watch();
+  }
+
   Stream<List<Task>> watchTasksByDate(DateTime date) {
     final start = DateTime(date.year, date.month, date.day);
     final end = start.add(const Duration(days: 1));
     return (select(tasks)
       ..where((t) => t.dueDate.isBiggerOrEqualValue(start.millisecondsSinceEpoch)
           & t.dueDate.isSmallerThanValue(end.millisecondsSinceEpoch)))
+    .watch();
+  }
+
+  Stream<List<Task>> watchImportantTasks() {
+    return (select(tasks)
+      ..where((t) => t.priority.isBiggerThanValue(0) & t.isCompleted.equals(false))
+      ..orderBy([(t) => OrderingTerm.asc(t.sortOrder)]))
+    .watch();
+  }
+
+  Stream<List<Task>> watchCompletedTasks() {
+    return (select(tasks)
+      ..where((t) => t.isCompleted.equals(true))
+      ..orderBy([(t) => OrderingTerm.desc(t.completedAt)]))
     .watch();
   }
 

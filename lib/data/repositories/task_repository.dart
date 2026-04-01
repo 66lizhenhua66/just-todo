@@ -4,11 +4,19 @@ import 'package:just_todo/domain/entities/tag.dart';
 
 abstract class TaskRepository {
   Stream<List<Task>> watchTasksByList(String listId, {bool? completed});
+  Stream<List<Task>> watchAllTasks();
   Stream<List<Task>> watchTasksByDate(DateTime date);
+  Stream<List<Task>> watchImportantTasks();
+  Stream<List<Task>> watchCompletedTasks();
   Future<List<Task>> searchTasks(String query);
   Future<Task?> getTaskById(String id);
   Stream<Task?> watchTaskById(String id);
-  Future<Task> createTask({required String listId, required String title});
+  Future<Task> createTask({
+    required String listId,
+    required String title,
+    DateTime? dueDate,
+    int priority = 0,
+  });
   Future<Task> updateTask(Task task);
   Future<void> deleteTask(String id);
   Future<void> completeTask(String id);
